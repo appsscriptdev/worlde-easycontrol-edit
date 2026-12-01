@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    name: Build & Test (macOS)
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Swift & Xcode version
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Run Protocol & Codec Unit Tests
+        run: swift test
+
+      - name: Verify App Bundle Packaging
+        run: |
+          chmod +x ./Scripts/bundle_easy_control_app.sh
+          ./Scripts/bundle_easy_control_app.sh
+          codesign --verify --verbose "Easy Control Edit.app"

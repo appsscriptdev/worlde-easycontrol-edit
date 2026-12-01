@@ -1,0 +1,43 @@
+name: Release macOS App
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package-release:
+    name: Package & Publish Easy Control Edit.app
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Protocol & Codec Unit Tests
+        run: swift test
+
+      - name: Build & Sign Easy Control Edit.app
+        run: |
+          chmod +x ./Scripts/bundle_easy_control_app.sh
+          ./Scripts/bundle_easy_control_app.sh
+
+      - name: Create Release Zip & Checksum
+        run: |
+          VERSION_TAG="${GITHUB_REF_NAME:-v2.0.0}"
+          ZIP_NAME="Easy-Control-Edit-macOS-${VERSION_TAG}.zip"
+          ditto -c -k --sequesterRsrc --keepParent "Easy Control Edit.app" "${ZIP_NAME}"
+          shasum -a 256 "${ZIP_NAME}" > SHA256SUMS.txt
+          echo "RELEASE_ZIP=${ZIP_NAME}" >> "$GITHUB_ENV"
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            ${{ env.RELEASE_ZIP }}
+            SHA256SUMS.txt
