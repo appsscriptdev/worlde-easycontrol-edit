@@ -25,7 +25,12 @@ sequenceDiagram
 
 ## Download & Installation
 
-### Option 1: Download Pre-Built macOS App
+### Option 1: Install via Homebrew
+```sh
+brew install --cask appsscriptdev/tap/easy-control-edit
+```
+
+### Option 2: Download Pre-Built macOS App
 1. Download **`Easy-Control-Edit-macOS-v2.0.0.zip`** from the [**Latest Release**](https://github.com/appsscriptdev/worlde-easycontrol-edit/releases/latest).
 2. Unzip and drag **`Easy Control Edit.app`** to `/Applications`.
 3. **First Launch Note**: Because this open-source app uses ad-hoc code signing rather than a paid Apple Developer ID, right-click **`Easy Control Edit.app` → Open** on first launch (or clear quarantine in Terminal):
@@ -33,7 +38,7 @@ sequenceDiagram
    xattr -cr "/Applications/Easy Control Edit.app"
    ```
 
-### Option 2: Build from Source
+### Option 3: Build from Source
 Requires macOS 14.0+ and Xcode 16+ / Swift 6.0+:
 ```sh
 git clone https://github.com/appsscriptdev/worlde-easycontrol-edit.git
